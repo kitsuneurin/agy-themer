@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>美化控制中心</title>
+  <link rel="stylesheet" href="styles.css?v=20261014_5">
+</head>
+<body>
+  <div class="panel-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="title-group">
+        <div class="logo-badge" title="美化控制中心">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+          </svg>
+        </div>
+        <div class="title-text-wrap">
+          <div class="title-row">
+            <h1>美化控制中心</h1>
+            <span class="version-badge">v6.0</span>
+          </div>
+          <p>视觉与立绘个性化定制</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-close-sidecar" id="btnCloseSidecar" title="返回原生侧边工作区 (Review / 代码)">
+          <svg viewBox="0 -960 960 960" fill="currentColor">
+            <path d="M480-437.85L277.08-234.92q-8.31,8.31-20.88,8.5t-21.27-8.5T226.23-256t8.69-21.08L437.85-480L234.92-682.92q-8.31-8.31-8.5-20.88t8.5-21.27T256-733.77t21.08,8.69L480-522.15L682.92-725.08q8.31-8.31 20.88-8.5t21.27,8.5T733.77-704t-8.69,21.08L522.15-480L725.08-277.08q8.31,8.31 8.5,20.88t-8.5,21.27T704-226.23t-21.08-8.69L480-437.85Z"></path>
+          </svg>
+          <span>返回工作区</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 美化总开关 & 侧边栏常驻开关卡片 -->
+    <section class="card master-card">
+      <div class="switch-row">
+        <div class="switch-label">
+          <h3>美化总开关</h3>
+          <p id="masterDesc">关闭立即 100% 还原 Antigravity 原厂默认纯净白界面</p>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="sidecarMasterToggle" checked>
+          <span class="slider-switch"></span>
+        </label>
+      </div>
+      <div class="switch-divider"></div>
+      <div class="switch-row">
+        <div class="switch-label">
+          <h3>随软件启动挂载侧边栏</h3>
+          <p id="sidecarDesc">已开启：随反重力自启侧边栏，支持常驻调参</p>
+        </div>
+        <label class="toggle-switch toggle-switch-sm">
+          <input type="checkbox" id="sidecarToggle" checked>
+          <span class="slider-switch"></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 界面风格切换 -->
+    <section class="card">
+      <div class="card-title">
+        <span>界面主题风格</span>
+        <span class="badge-sub">浅白 / 深邃暗夜</span>
+      </div>
+      <div class="segment-control" style="margin-bottom: 0;">
+        <button class="seg-btn active" id="themeBtnLight" data-theme="antigravity-acrylic-light.css">☀️ 浅白透亮</button>
+        <button class="seg-btn" id="themeBtnDark" data-theme="antigravity-acrylic-dark.css">🌙 深邃暗夜</button>
+      </div>
+    </section>
+
+    <!-- Section 1: 默认三角色立绘与自定义替换 -->
+    <section class="card">
+      <div class="card-title">
+        <span>角色立绘管理</span>
+        <span class="badge-sub">默认三角色美化</span>
+      </div>
+      
+      <!-- 醒目建议提示 -->
+      <div class="tip-banner">
+        <span class="tip-icon">💡</span>
+        <div class="tip-text">
+          <b>立绘替换建议</b>：推荐使用<b>白底</b>（或透明底PNG），亚克力溶图与透亮效果更佳。
+        </div>
+      </div>
+
+      <!-- 三角色卡片网格 -->
+      <div class="char-grid">
+        <!-- 左栏 -->
+        <div class="char-card" id="cardLeft">
+          <div class="thumb-container">
+            <img class="char-thumb" src="/api/wallpaper?pos=left" alt="左栏" id="thumbLeft">
+          </div>
+          <div class="char-name">左栏 · 捧书猫娘</div>
+          <div class="char-actions">
+            <button class="btn-char-action btn-replace" data-pos="left">更换立绘</button>
+            <button class="btn-char-action btn-reset" data-pos="left" title="恢复官方默认立绘">恢复默认</button>
+            <input type="file" id="fileInputLeft" accept="image/*" style="display:none">
+          </div>
+        </div>
+
+        <!-- 中栏 -->
+        <div class="char-card" id="cardCenter">
+          <div class="thumb-container">
+            <img class="char-thumb" src="/api/wallpaper?pos=center" alt="中栏" id="thumbCenter">
+          </div>
+          <div class="char-name">中栏 · 溶图半身</div>
+          <div class="char-actions">
+            <button class="btn-char-action btn-replace" data-pos="center">更换立绘</button>
+            <button class="btn-char-action btn-reset" data-pos="center" title="恢复官方默认立绘">恢复默认</button>
+            <input type="file" id="fileInputCenter" accept="image/*" style="display:none">
+          </div>
+        </div>
+
+        <!-- 右栏 -->
+        <div class="char-card" id="cardRight">
+          <div class="thumb-container">
+            <img class="char-thumb" src="/api/wallpaper?pos=right" alt="右栏" id="thumbRight">
+          </div>
+          <div class="char-name">右栏 · 全身立绘</div>
+          <div class="char-actions">
+            <button class="btn-char-action btn-replace" data-pos="right">更换立绘</button>
+            <button class="btn-char-action btn-reset" data-pos="right" title="恢复官方默认立绘">恢复默认</button>
+            <input type="file" id="fileInputRight" accept="image/*" style="display:none">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 主界面（信息区）视觉模式 -->
+    <section class="card">
+      <div class="card-title">
+        <span>主工作区视觉模式</span>
+        <label class="toggle-switch toggle-switch-sm" title="独立开关中栏主页背景">
+          <input type="checkbox" id="toggleCenterEnabled" checked>
+          <span class="slider-switch"></span>
+        </label>
+      </div>
+
+      <!-- 分段选择器 -->
+      <div class="segment-control">
+        <button class="seg-btn active" id="segBtnCutout">半身立绘</button>
+        <button class="seg-btn" id="segBtnWallpaper">全背景图</button>
+      </div>
+
+      <!-- 模式A: 半身立绘 -->
+      <div id="modeCutoutSection" class="mode-section">
+        <p class="section-desc">半身立绘悬浮于主工作区右下角溶图透亮，不干扰日常对话与代码浏览。</p>
+        <div class="slider-item">
+          <div class="slider-header">
+            <span>主工作区 · 半身立绘透明度</span>
+            <span class="slider-val" id="centerVal">95%</span>
+          </div>
+          <input type="range" id="centerRange" min="10" max="100" value="95">
+        </div>
+      </div>
+
+      <!-- 模式B: 全背景图 (与立绘完全分离，无人物遮挡) -->
+      <div id="modeWallpaperSection" class="mode-section" style="display:none;">
+        <p class="section-desc">此模式无人物图覆盖，整张壁纸作为主界面背景（与立绘彻底分开）。</p>
+        
+        <div class="wp-presets-box">
+          <div class="wp-chips">
+            <button class="wp-chip" data-wp="wallpaper.png">星空大壁纸</button>
+            <button class="wp-chip" data-wp="preview_white_blend.jpg">柔光雅致</button>
+            <button class="wp-chip" id="chipCustomWp" style="display:none;">已裁切大图</button>
+          </div>
+          
+          <div class="crop-trigger-zone" id="cropTriggerZone">
+            <span class="crop-trigger-icon">✂️</span>
+            <div>
+              <div class="crop-trigger-title">选择图片并启动交互裁切</div>
+              <div class="crop-trigger-sub">自动适配主工作区比例，杜绝拉伸失真</div>
+            </div>
+            <input type="file" id="wpFileInput" accept="image/*" style="display: none;">
+          </div>
+        </div>
+
+        <div class="slider-item">
+          <div class="slider-header">
+            <span>主工作区 · 全背景图浓度</span>
+            <span class="slider-val" id="centerWpVal">35%</span>
+          </div>
+          <input type="range" id="centerWpRange" min="10" max="100" value="35">
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 透明度与毛玻璃调参 -->
+    <section class="card">
+      <div class="card-title">
+        <span>两侧立绘与毛玻璃</span>
+      </div>
+      <div class="control-group">
+        <!-- Left Opacity -->
+        <div class="slider-item">
+          <div class="slider-header">
+            <span>左侧立绘透明度 (捧书猫娘)</span>
+            <div style="display:inline-flex;align-items:center;gap:6px;">
+              <span class="slider-val" id="leftVal">92%</span>
+              <label class="toggle-switch toggle-switch-sm" title="独立开关左栏立绘">
+                <input type="checkbox" id="toggleLeftEnabled" checked>
+                <span class="slider-switch"></span>
+              </label>
+            </div>
+          </div>
+          <input type="range" id="leftRange" min="10" max="100" value="92">
+        </div>
+
+        <!-- Right Opacity -->
+        <div class="slider-item">
+          <div class="slider-header">
+            <span>右侧立绘透明度 (全身立绘)</span>
+            <div style="display:inline-flex;align-items:center;gap:6px;">
+              <span class="slider-val" id="rightVal">88%</span>
+              <label class="toggle-switch toggle-switch-sm" title="独立开关右栏立绘">
+                <input type="checkbox" id="toggleRightEnabled" checked>
+                <span class="slider-switch"></span>
+              </label>
+            </div>
+          </div>
+          <input type="range" id="rightRange" min="10" max="100" value="88">
+        </div>
+
+        <!-- Acrylic Blur -->
+        <div class="slider-item">
+          <div class="slider-header">
+            <span>毛玻璃模糊强度</span>
+            <div style="display:inline-flex;align-items:center;gap:6px;">
+              <span class="slider-val" id="blurVal">28px</span>
+              <label class="toggle-switch toggle-switch-sm" title="独立开关两侧毛玻璃效果">
+                <input type="checkbox" id="toggleAcrylicEnabled" checked>
+                <span class="slider-switch"></span>
+              </label>
+            </div>
+          </div>
+          <input type="range" id="blurRange" min="0" max="40" value="28">
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 风格预设 -->
+    <section class="card">
+      <div class="card-title">
+        <span>风格预设</span>
+      </div>
+      <div class="preset-buttons">
+        <button class="preset-btn" data-preset="default">🌌 默认透亮</button>
+        <button class="preset-btn" data-preset="vivid">🌸 高清鲜明</button>
+        <button class="preset-btn" data-preset="focus">🌙 专注暗色</button>
+      </div>
+    </section>
+
+    <!-- Action Area -->
+    <div class="actions">
+      <button class="btn-primary" id="btnApply">
+        <span>⚡ 立即刷新应用</span>
+      </button>
+      <button class="btn-secondary" id="btnReset">重置所有设置</button>
+    </div>
+  </div>
+
+  <!-- 交互式图片裁切模态层 (Image Cropper Modal) -->
+  <div class="cropper-modal" id="cropperModal">
+    <div class="cropper-card">
+      <div class="cropper-header">
+        <div class="cropper-title">
+          <span>✂️ 壁纸画面裁切</span>
+          <span class="cropper-sub">选择适合主界面的最佳构图</span>
+        </div>
+        <button class="cropper-close" id="btnCloseCropper">✕</button>
+      </div>
+
+      <div class="cropper-ratio-bar">
+        <span class="ratio-label">比例预设：</span>
+        <button class="ratio-btn active" data-ratio="16:9">16:9 宽屏</button>
+        <button class="ratio-btn" data-ratio="16:10">16:10 办公</button>
+        <button class="ratio-btn" data-ratio="free">自由裁切</button>
+      </div>
+
+      <div class="cropper-canvas-wrapper">
+        <canvas id="cropCanvas"></canvas>
+      </div>
+
+      <div class="cropper-zoom-bar">
+        <span>缩放：</span>
+        <button class="zoom-btn" id="btnZoomOut">-</button>
+        <input type="range" id="zoomRange" min="1" max="3" step="0.05" value="1">
+        <button class="zoom-btn" id="btnZoomIn">+</button>
+        <button class="zoom-btn reset" id="btnZoomReset">居中重置</button>
+      </div>
+
+      <div class="cropper-actions">
+        <button class="btn-secondary" id="btnCancelCrop">取消</button>
+        <button class="btn-primary" id="btnConfirmCrop">确认裁切并应用</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast">
+    <span>✨</span>
+    <span id="toastMsg">设置已实时生效并保存</span>
+  </div>
+
+  <script src="app.js?v=20261014_5"></script>
+</body>
+</html>

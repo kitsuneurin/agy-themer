@@ -1,0 +1,39 @@
+{
+  "enabled": true,
+  "sidecarEnabled": true,
+  "leftEnabled": true,
+  "centerEnabled": true,
+  "rightEnabled": true,
+  "acrylicEnabled": true,
+  "acrylicBlur": 28,
+  "centerMode": "cutout",
+  "leftOpacity": 0.92,
+  "centerOpacity": 0.95,
+  "rightOpacity": 0.88,
+  "centerWallpaperOpacity": 0.35,
+  "centerWallpaper": "wallpaper.png",
+  "leftPosition": "center bottom 20px",
+  "centerPosition": "right 30px bottom 95px",
+  "rightPosition": "center bottom 20px",
+  "leftSize": "230px auto",
+  "centerSize": "340px auto",
+  "rightSize": "260px auto",
+  "currentTheme": "antigravity-acrylic-light.css",
+  "wallpapers": {
+    "left": "wallpaper-left.png",
+    "center": "wallpaper-center.png",
+    "right": "wallpaper-right.png"
+  },
+  "wallpaperLibrary": [
+    {
+      "id": "wallpaper.png",
+      "name": "星空大壁纸",
+      "file": "wallpaper.png"
+    },
+    {
+      "id": "preview_white_blend.jpg",
+      "name": "柔光白景",
+      "file": "preview_white_blend.jpg"
+    }
+  ]
+}

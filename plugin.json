@@ -1,0 +1,12 @@
+{
+  "name": "agy-themer",
+  "displayName": "Antigravity Themer (立绘与毛玻璃美化)",
+  "description": "Antigravity 官方视觉定制插件：支持三栏独立高清立绘、毛玻璃亚克力特效、实时调参控制中心与 /theme 对话交互卡片。",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "/theme",
+    "调整立绘透明度与毛玻璃虚化",
+    "切换侧边栏控制面板开关"
+  ]
+}

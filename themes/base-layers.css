@@ -1,0 +1,239 @@
+/* ====================================================================
+ * Antigravity Themer - Shared Layout, Acrylic & Illustration Layer Rules
+ * Color tokens are supplied by antigravity-acrylic-light.css or
+ * antigravity-acrylic-dark.css.
+ * ==================================================================== */
+
+:root {
+    --agy-acrylic-blur: 28px;
+    --agy-wallpaper-left: none;
+    --agy-wallpaper-left-opacity: 0.92;
+    --agy-wallpaper-left-position: center bottom 20px;
+    --agy-wallpaper-left-size: 230px auto;
+
+    --agy-wallpaper-center: none;
+    --agy-wallpaper-center-opacity: 0.95;
+    --agy-wallpaper-center-position: right 30px bottom 95px;
+    --agy-wallpaper-center-size: 340px auto;
+
+    --agy-wallpaper-right: none;
+    --agy-wallpaper-right-opacity: 0.88;
+    --agy-wallpaper-right-position: center bottom 20px;
+    --agy-wallpaper-right-size: 260px auto;
+}
+
+html, body {
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+html:not(.agy-theming-disabled).agy-dark-theme {
+    color-scheme: dark;
+}
+
+html:not(.agy-theming-disabled) body[data-agy-theme] .agy-shell {
+    background-color: var(--shell) !important;
+    color: var(--foreground) !important;
+}
+
+html:not(.agy-theming-disabled) body[data-agy-theme] .agy-inset-shell {
+    --shell-canvas: var(--shell) !important;
+}
+
+html:not(.agy-theming-disabled).agy-dark-theme .agy-workspace-center,
+html:not(.agy-theming-disabled).agy-dark-theme [data-main-content-body] {
+    color: var(--foreground) !important;
+}
+
+/* 1. Left & Right Sidebars (Acrylic) */
+.agy-sidebar-left {
+    background: var(--agy-sidebar-bg) !important;
+    backdrop-filter: blur(var(--agy-acrylic-blur)) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(var(--agy-acrylic-blur)) saturate(190%) !important;
+    border-right: 1px solid var(--agy-sidebar-border) !important;
+    position: relative !important;
+}
+
+.agy-sidebar-left [class*="bg-sidebar"],
+.agy-sidebar-left button:not(:hover),
+.agy-sidebar-left a:not(:hover) {
+    background-color: transparent !important;
+}
+
+.agy-sidebar-right {
+    background: var(--agy-sidebar-bg) !important;
+    backdrop-filter: blur(var(--agy-acrylic-blur)) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(var(--agy-acrylic-blur)) saturate(190%) !important;
+    border-left: 1px solid var(--agy-sidebar-border) !important;
+    position: relative !important;
+}
+
+.agy-sidebar-right [class*="bg-sidebar"] {
+    background-color: transparent !important;
+}
+
+/* 2. Center Workspace (Zero blur so center illustration stays crisp) */
+.agy-workspace-center {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    position: relative !important;
+}
+
+/* Strip opaque shell backdrops when theming is active */
+html:not(.agy-theming-disabled) body[data-agy-theme] .agy-sheet,
+html:not(.agy-theming-disabled) .agy-sheet[data-sheet-inset] [data-main-content-body],
+html:not(.agy-theming-disabled) .agy-inset-shell [data-side-panel-body],
+html:not(.agy-theming-disabled) [data-split-panes] .agy-sheet[data-sheet-inset] [data-tiling-pane],
+html:not(.agy-theming-disabled) [data-split-panes] .agy-sheet[data-sheet-inset] [data-tiling-pane] > [data-pane-id],
+html:not(.agy-theming-disabled) .agy-workspace-center [data-main-content-body],
+html:not(.agy-theming-disabled) .agy-sidebar-right [data-side-panel-body],
+html:not(.agy-theming-disabled) .agy-sidebar-right div[class*="bg-background"]:not(pre):not(code),
+html:not(.agy-theming-disabled) .agy-sidebar-right .browser-hole-ancestor,
+.agy-workspace-center .md-sticky-message,
+.agy-workspace-center div[class*="bg-background"]:not(pre):not(code) {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* Sub-toggle classes */
+html.agy-left-disabled #agy-bg-left {
+    display: none !important;
+}
+html.agy-center-disabled #agy-bg-center {
+    display: none !important;
+}
+html.agy-right-disabled #agy-bg-right {
+    display: none !important;
+}
+html.agy-acrylic-disabled .agy-sidebar-left,
+html.agy-acrylic-disabled .agy-sidebar-right {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--agy-sidebar-disabled-bg) !important;
+}
+
+/* Top bar subtle glass */
+div.absolute.left-0.top-0,
+div.absolute.right-0.top-0,
+header,
+html:not(.agy-theming-disabled) [data-main-content-header] {
+    background: var(--agy-header-bg) !important;
+    color: var(--foreground) !important;
+    backdrop-filter: blur(16px) !important;
+}
+
+/* 3. Three-Column Illustration Layers */
+#agy-bg-left,
+#agy-bg-center,
+#agy-bg-right {
+    position: absolute !important;
+    inset: 0 !important;
+    background-repeat: no-repeat !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+}
+
+#agy-bg-left {
+    background-image: var(--agy-wallpaper-left) !important;
+    background-position: var(--agy-wallpaper-left-position) !important;
+    background-size: var(--agy-wallpaper-left-size) !important;
+    opacity: var(--agy-wallpaper-left-opacity) !important;
+    filter: drop-shadow(0 4px 16px var(--agy-drop-shadow-tint)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.14)) !important;
+}
+
+#agy-bg-center {
+    background-image: var(--agy-wallpaper-center) !important;
+    background-position: var(--agy-wallpaper-center-position) !important;
+    background-size: var(--agy-wallpaper-center-size) !important;
+    opacity: var(--agy-wallpaper-center-opacity) !important;
+    filter: drop-shadow(0 6px 20px var(--agy-drop-shadow-tint)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.16)) !important;
+}
+
+#agy-bg-right {
+    background-image: var(--agy-wallpaper-right) !important;
+    background-position: var(--agy-wallpaper-right-position) !important;
+    background-size: var(--agy-wallpaper-right-size) !important;
+    opacity: var(--agy-wallpaper-right-opacity) !important;
+    filter: drop-shadow(0 4px 16px var(--agy-drop-shadow-tint)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.14)) !important;
+}
+
+#agy-bg-left ~ *,
+#agy-bg-center ~ *,
+#agy-bg-right ~ * {
+    position: relative;
+    z-index: 2;
+}
+
+/* 4. Message Cards, Composer & Code Blocks */
+html:not(.agy-theming-disabled) .agy-user-bubble {
+    background-color: var(--agy-user-bubble-bg) !important;
+    color: var(--agy-user-card-fg) !important;
+}
+
+html:not(.agy-theming-disabled) .agy-user-bubble-frame {
+    background: var(--card-border) !important;
+}
+
+html:not(.agy-theming-disabled) .surface-glass {
+    background-color: var(--glass) !important;
+    border-color: var(--glass-border) !important;
+}
+
+div[class*="bg-secondary"]:not(button) {
+    background: var(--agy-user-card-bg) !important;
+    backdrop-filter: blur(12px) !important;
+    border: 1px solid var(--agy-user-card-border) !important;
+    color: var(--agy-user-card-fg) !important;
+    box-shadow: 0 2px 12px rgba(99, 102, 241, 0.06) !important;
+}
+
+div[class*="rounded-2xl"][class*="border"],
+div[class*="rounded-xl"][class*="border"] {
+    background: var(--agy-input-bg) !important;
+    color: var(--foreground);
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid var(--agy-input-border) !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05) !important;
+}
+
+code, pre, .font-mono, [class*="font-mono"] {
+    font-family: "Cascadia Code", "Fira Code", "JetBrains Mono", Consolas, monospace !important;
+}
+
+pre {
+    background: var(--agy-code-bg) !important;
+    border: 1px solid var(--agy-code-border) !important;
+    border-radius: 8px !important;
+    color: var(--agy-code-fg) !important;
+}
+
+button[class*="bg-primary"], .btn-primary {
+    background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%) !important;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3) !important;
+    color: #ffffff !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+button[class*="bg-primary"]:hover {
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5) !important;
+    transform: translateY(-1px);
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.22);
+    border-radius: 3px;
+    transition: background 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 102, 241, 0.5);
+}

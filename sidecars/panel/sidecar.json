@@ -1,0 +1,20 @@
+{
+  "command": "node",
+  "args": [
+    "main.mjs"
+  ],
+  "restart_policy": "always",
+  "display_name": "美化控制中心",
+  "description": "Antigravity 实时立绘与亚克力毛玻璃视觉控制中心",
+  "has_web_ui": true,
+  "ui_config": {
+    "display_name": "美化控制中心",
+    "views": [
+      {
+        "path": "/",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "title": "美化控制中心"
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "agy-themer-panel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node main.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "version": "1.0.0"
+}
