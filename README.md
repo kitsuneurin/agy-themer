@@ -1,5 +1,7 @@
 # Antigravity Themer (`agy-themer`)
 
+**简体中文** | [English](README.en.md)
+
 专为 **Google Antigravity** 打造的三栏独立高清立绘、亚克力毛玻璃与实时调参美化插件。基于 Chrome DevTools Protocol (CDP) 零侵入动态注入，不修改官方二进制或核心源码文件，免疫版本更新。
 
 > 🚀 **启动动画伴侣**：可与 [**反重力动画启动器 (AgyBoot)**](https://github.com/kitsuneurin/AgyBoot)（Windows DWM 启动引导器）无缝配合——AgyBoot 在拉起 Antigravity 时自动附加 `--remote-debugging-port=0` 调试端口，实现开机动画到运行中美化的平滑过渡。
